@@ -58,7 +58,7 @@ def prepare(out, verified_root):
     disk[8*4096:9*4096]=header
     entries=bytearray(4096);entries[:16]=uuid.UUID('dd59ac14-13f5-4d77-801d-2e20bf564099').bytes_le
     entries[16:32]=uuid.UUID('d6ad4e45-9ddb-4cce-9827-4c3fd6b9da5a').bytes_le
-    struct.pack_into('<QQ',entries,32,8,506);entries[56:74]='userdata\0'.encode('utf-16-le')
+    struct.pack_into('<QQ',entries,32,8,506);entries[56:70]='unixnu\0'.encode('utf-16-le')
     gpt=bytearray(4096);gpt[:8]=b'EFI PART';struct.pack_into('<IIIIQQQQ',gpt,8,0x10000,92,0,0,1,511,6,506)
     gpt[56:72]=uuid.UUID('f8a8d015-0f98-4800-9c74-b023ca44099f').bytes_le
     struct.pack_into('<QIII',gpt,72,2,32,128,zlib.crc32(entries));struct.pack_into('<I',gpt,16,zlib.crc32(gpt[:92]))
